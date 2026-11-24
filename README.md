@@ -37,8 +37,8 @@ month.
 ## Safety
 
 - Tools declare whether they only read or can change data, so Claude asks before anything
-  destructive. Reading SQL (`query_sql`) runs in a read-only transaction; changing SQL is a
-  separate tool (`execute_sql`).
+  destructive. Reading SQL (`query_sql`, and `query_preview_sql` on a preview) runs in a
+  read-only transaction; changing SQL is a separate tool (`execute_sql`, `execute_preview_sql`).
 - CapyDB refuses an `UPDATE` or `DELETE` without `WHERE` and any `TRUNCATE`.
 - Restoring over a production database is not available to the connector at all: restores go
   into a preview database that you promote yourself.

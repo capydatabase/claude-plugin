@@ -13,9 +13,10 @@ every risky change reversible and verified.
 1. Confirm the target: `get_project` (name, environment, Postgres version). If the project is
    production, say so to the user and get an explicit go-ahead for the specific statement.
 2. Rehearse when the change is non-trivial: `create_preview_database` with mode `clone`, wait
-   for its job with `get_job`, run the statement on the preview with `run_preview_sql` and check
-   the result there (also with `run_preview_sql`) first. The connector cannot open a connection
-   string itself, so `run_preview_sql` is how SQL reaches a preview.
+   for its job with `get_job`, run the statement on the preview with `execute_preview_sql` and
+   check the result there with `query_preview_sql` first. The connector cannot open a connection
+   string itself, so these two tools are how SQL reaches a preview: `query_preview_sql` only
+   reads (it runs in a read-only transaction), `execute_preview_sql` changes the preview.
 3. Create a checkpoint with `create_restore_point` and a short `label` such as
    `before-orders-migration`. This is what makes the change undoable. Which kind depends on the
    plan (`get_project` returns it):
@@ -44,7 +45,7 @@ every risky change reversible and verified.
 ## Undoing a change
 
 `restore` with the restore point into a **new preview** (`preview_name`), then compare the
-preview with production: `run_preview_sql` reads the preview, `query_sql` reads production.
+preview with production: `query_preview_sql` reads the preview, `query_sql` reads production.
 Recover rows by copying them back with `execute_sql`, or have the user promote the preview from
 the dashboard. Never try to overwrite production from the connector; it is deliberately not
 possible.

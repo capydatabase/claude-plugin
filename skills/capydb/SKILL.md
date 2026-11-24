@@ -41,8 +41,8 @@ dashboard and CLI, scoped to the workspace the user connected.
 ## Previews, backups and restores
 
 - `create_preview_database` with mode `clone` gives an isolated copy of the project to try
-  things on; it expires on its own. Run SQL on it with `run_preview_sql` (the connector cannot
-  connect with a connection string itself). `reset_preview_database` rewinds it, and
+  things on; it expires on its own. Read it with `query_preview_sql` and change it with
+  `execute_preview_sql` (the connector cannot connect with a connection string itself). `reset_preview_database` rewinds it, and
   `delete_preview_database` removes it when you are done.
 - `create_backup` takes a backup now; `list_backups` shows what exists.
 - `restore` only restores **into a preview**. Overwriting the production database is not
