@@ -6,6 +6,6 @@
   "author": { "name": "CapyDB", "url": "https://capydb.dev", "email": "hello@capydb.dev" },
   "homepage": "https://docs.capydb.dev/docs/guides/integrations/claude",
   "repository": "https://github.com/capydatabase/claude-plugin",
-  "license": "MIT",
+  "license": "LGPL-3.0-only",
   "keywords": ["postgres", "database", "sql", "mcp", "migrations", "previews", "backups"]
 }

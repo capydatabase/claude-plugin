@@ -63,4 +63,8 @@ Email: hello@capydb.dev
 
 ## License
 
-MIT
+Copyright (C) 2026 capydatabase.
+
+LGPL-3.0-only. See [LICENSE](LICENSE) for the GNU Lesser General Public License, version 3, and
+[COPYING](COPYING) for the GNU General Public License it builds on. Versions up to 1.0.0 were
+released under the MIT license.
