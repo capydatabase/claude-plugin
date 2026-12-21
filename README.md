@@ -18,6 +18,9 @@ It works in Claude on the web, desktop and mobile, in Cowork, and in Claude Code
     destructive SQL, and how to undo a change.
   - `capydb-ephemeral` - a throwaway Postgres database with no account, deleted after 72 hours
     unless you keep it.
+  - `migrate-to-capydb` - move a project's Postgres database to CapyDB from Supabase, Neon, RDS,
+    Docker or another host, check it with row counts and checksums, cut over and keep a rollback.
+    It uses the `capydb` CLI, so it needs Claude Code or another client with a shell.
 
 ## Use it
 
@@ -28,6 +31,7 @@ Claude Code it connects directly; run `/mcp` to sign in). Ask for what you need:
 - "Give me a throwaway database to run the test suite against."
 - "Add a `status` column to orders and backfill it - safely."
 - "Why is the dashboard query slow?"
+- "Move this project's database from Supabase to CapyDB."
 
 Throwaway databases work before you sign in. The first time a tool needs your account, Claude
 asks you to sign in to CapyDB in your browser, where you choose the workspace it may use. You need
@@ -48,10 +52,11 @@ month.
 
 ## Data
 
-The plugin itself contains only instructions and the connector's address; it runs no code on
-your machine and stores nothing. Tool calls go from Claude to CapyDB at `mcp.capydb.dev`, which
+The plugin itself contains only instructions and the connector's address; it ships no code and
+stores nothing. The `migrate-to-capydb` skill has Claude run the `capydb` CLI and Postgres tools
+on your machine, which connect to your old database and to CapyDB. Tool calls go from Claude to CapyDB at `mcp.capydb.dev`, which
 forwards them to the CapyDB API (`api.capydb.dev`) with your connection's key. Queries run
-against your own database and their results return to your conversation. Nothing is sent to any
+against your own database and their results return to your conversation. The connector sends nothing to any
 other service. CapyDB records API activity and SQL statements in your project's audit trail and
 SQL history, as it does for the dashboard and CLI. See the
 [privacy policy](https://capydb.dev/privacy).

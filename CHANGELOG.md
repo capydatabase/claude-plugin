@@ -6,6 +6,12 @@ All notable changes to the CapyDB plugin for Claude are documented here. The for
 
 ## [Unreleased]
 
+### Added
+
+- `migrate-to-capydb` skill: moves a project's Postgres database to CapyDB from another host with the
+  `capydb` CLI (written against 2.2.1), covering schema, data, Supabase RLS, the Neon driver, stale
+  env vars, validation, cutover and rollback. It needs a client with a shell, such as Claude Code.
+
 ## [1.1.0] - 2026-11-24
 
 Needs the CapyDB connector at `@capydb/mcp` 3.0.0 or newer: the skills name its preview SQL tools.
